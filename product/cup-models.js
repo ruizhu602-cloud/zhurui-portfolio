@@ -157,6 +157,15 @@ document.querySelectorAll('.cup-track').forEach((track,row)=>{
       settle();
     }else{cancelAnimationFrame(frame);models[selected]?.(0);selected=-1;}
   }).observe(track);
+  new ResizeObserver(() => {
+    if (!drag) centerLoop(selected < 0 ? 0 : selected);
+  }).observe(track);
+  lessMotion.addEventListener('change', () => {
+    if (lessMotion.matches) {
+      cancelAnimationFrame(frame);
+      models[selected]?.(0);
+    }
+  });
   function schedule(){clearTimeout(timer);timer=setTimeout(settle,140);}
   track.addEventListener('scroll',schedule,{passive:true});
   track.addEventListener('scrollend',settle);
