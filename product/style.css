@@ -1358,6 +1358,16 @@ h3 {
   line-height: 1.8;
 }
 
+#wangye-pattern .source-pair {
+  grid-template-columns: minmax(0,clamp(240px,27vw,320px)) minmax(0,1fr);
+}
+
+#wangye-pattern .source-pair > img {
+  display: block;
+  height: auto;
+  padding: clamp(8px,1.3vw,14px);
+}
+
 .study figcaption {
   border-color: var(--line);
   padding-top: 16px;
@@ -1874,6 +1884,21 @@ footer a {
   .grid .source-pair img {
     height: 240px;
     padding: 16px;
+  }
+
+  #wangye-pattern .source-pair {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: center;
+  }
+
+  #wangye-pattern .source-pair > img {
+    width: min(100%,240px);
+  }
+
+  #wangye-pattern .source-pair > p {
+    margin: 0;
+    text-align: center;
+    text-wrap: balance;
   }
 
   .study figcaption p {
