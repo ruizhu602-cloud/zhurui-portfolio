@@ -119,49 +119,44 @@ stage.onkeydown = event => {
   event.preventDefault();
   snap(Math.round(position) + (event.key === 'ArrowLeft' ? -1 : 1));
 };
+document.querySelectorAll('[data-bag-step]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (drag) return;
+    snap(Math.round(position) + Number(button.dataset.bagStep));
+  });
+});
 
 const hero = document.querySelector('.hero');
 const projectButtons = [...hero.querySelectorAll('.hero-picker [aria-pressed]')];
 const featuredProjects = [
-  ['wangye', 'WANGYE', '包袋概念设计 · 场景效果图', '#concept'],
-  ['solo', 'SOLO', '咖啡包装设计 · 场景效果图', '#solo']
+  ['wangye', 'WANGYE', '包袋概念设计 · 场景效果图', '#concept', '让角色纹样，走入日常。'],
+  ['solo', 'SOLO', '咖啡包装设计 · 场景效果图', '#solo', '从一袋咖啡，到每一杯日常。']
 ];
 const caseLink = hero.querySelector('.cta');
 const heroImages = [...hero.querySelectorAll('.hero-images i')];
-const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-let currentProject = 0;
-let timer;
-function scheduleSlide() {
-  clearTimeout(timer);
-  if (!motionPreference.matches && !document.hidden && document.activeElement !== caseLink) {
-    timer = setTimeout(() => selectProject((currentProject + 1) % featuredProjects.length), 5000);
-  }
-}
-motionPreference.addEventListener('change', scheduleSlide);
-document.addEventListener('visibilitychange', scheduleSlide);
-caseLink.addEventListener('focus', () => clearTimeout(timer));
-caseLink.addEventListener('blur', () => queueMicrotask(scheduleSlide));
-scheduleSlide();
 function selectProject(index) {
-  const [, title, subtitle, target] = featuredProjects[index];
-  currentProject = index;
+  const [project, title, subtitle, target, description] = featuredProjects[index];
+  hero.dataset.project = project;
   heroImages.forEach((image, i) => image.classList.toggle('shown', i === index));
-  hero.querySelector('h1').textContent = title;
-  hero.querySelector('.caption p').textContent = subtitle;
+  hero.querySelector('.caption h2').textContent = title;
+  hero.querySelector('.caption > p').textContent = subtitle;
+  hero.querySelector('.hero-description').textContent = description;
   caseLink.setAttribute('href', target);
   projectButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-  scheduleSlide();
 }
 projectButtons.forEach((button, i) => button.addEventListener('click', () => selectProject(i)));
+selectProject(Math.max(0, featuredProjects.findIndex(project => project[0] === hero.dataset.project)));
 function openCase(hash) {
   const section = document.getElementById(hash.slice(1));
   if (section instanceof HTMLDetailsElement) section.open = true;
 }
-caseLink.addEventListener('click', () => openCase(caseLink.hash));
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', () => openCase(link.hash));
+});
 window.addEventListener('hashchange', () => openCase(location.hash));
 openCase(location.hash);
 
-const chapters = document.querySelectorAll('.product-intro,.pattern-study,#collection .heading,#solo,.cups,#about h2');
+const chapters = document.querySelectorAll('.product-intro,.pattern-study,#collection .heading,#solo-title,.cups,#about h2');
 const arrivals = new IntersectionObserver(entries => {
   for (const entry of entries) {
     if (!entry.isIntersecting) continue;
@@ -170,12 +165,34 @@ const arrivals = new IntersectionObserver(entries => {
   }
 }, {threshold:0.04});
 chapters.forEach(chapter => arrivals.observe(chapter));
+const navigation = [...document.querySelectorAll('header nav a')]
+  .filter(link => ['#concept', '#solo', '#about'].includes(link.hash))
+  .map(link => ({link, section:document.getElementById(link.hash.slice(1))}));
+let readingFrame = 0;
 function updateReadingProgress() {
+  readingFrame = 0;
   const available = document.documentElement.scrollHeight - innerHeight;
   document.documentElement.style.setProperty('--read', available > 0 ? Math.min(1, Math.max(0, scrollY / available)) : 1);
+  const readingLine = document.querySelector('body > header').getBoundingClientRect().height + 32;
+  let current = null;
+  navigation.forEach(({link, section}) => {
+    if (section.getBoundingClientRect().top <= readingLine) current = link;
+  });
+  // A short footer cannot reach the header, so recognise it at the end of the page.
+  const about = navigation.find(({link}) => link.hash === '#about');
+  if (about && scrollY >= available - 2 && about.section.getBoundingClientRect().top < innerHeight) current = about.link;
+  navigation.forEach(({link}) => {
+    if (link === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 }
-addEventListener('scroll', updateReadingProgress, {passive:true});
-new ResizeObserver(updateReadingProgress).observe(document.body);
+function scheduleReadingProgress() {
+  if (!readingFrame) readingFrame = requestAnimationFrame(updateReadingProgress);
+}
+addEventListener('scroll', scheduleReadingProgress, {passive:true});
+addEventListener('resize', scheduleReadingProgress);
+new ResizeObserver(scheduleReadingProgress).observe(document.body);
+scheduleReadingProgress();
 
 // Measure stationary containers so moving artwork never feeds back into its scroll position.
 function enablePortfolioParallax() {

@@ -44,9 +44,13 @@
   const close=document.createElement('button');
   close.type='button';close.textContent='关闭';
   inspection.append(close);document.body.append(inspection);
-  let inspected=null,anchor=null;
-  function inspect(box){
+  let inspected=null,anchor=null,returnFocus=null,posterSource=null;
+  function inspect(box,trigger=box){
     if(inspection.open)return;
+    returnFocus=trigger;
+    const poster=box.querySelector('img');
+    posterSource=poster.getAttribute('src');
+    if(!box.classList.contains('ready'))poster.src='assets/solo-'+box.dataset.color+'-front-master.webp';
     anchor=document.createComment('pouch position');box.before(anchor);
     inspected=box;inspection.append(box);inspection.showModal();
     document.documentElement.classList.add('inspecting-pouch');
@@ -55,8 +59,10 @@
   close.onclick=()=>inspection.close();
   inspection.onclose=()=>{
     if(!inspected)return;
-    anchor.replaceWith(inspected);document.documentElement.classList.remove('inspecting-pouch');
-    inspected.focus({preventScroll:true});inspected=null;anchor=null;
+    anchor.replaceWith(inspected);
+    inspected.querySelector('img').setAttribute('src',posterSource);
+    document.documentElement.classList.remove('inspecting-pouch');
+    returnFocus.focus({preventScroll:true});inspected=null;anchor=null;returnFocus=null;posterSource=null;
   };
   function enableInspect(box){
     box.setAttribute('aria-keyshortcuts','Enter');
@@ -77,16 +83,23 @@
       }else previous=tap?[x,y,now]:null;
     });
   }
+  function showStatic(box){
+    box.classList.remove('ready');
+    const canvas=box.querySelector('canvas');
+    if(canvas)canvas.hidden=true;
+    box.setAttribute('aria-label',(box.dataset.color==='teal'?'青绿款':'棕色款')+'包装平面稿，按 Enter 放大查看');
+    if(inspected===box)box.querySelector('img').src='assets/solo-'+box.dataset.color+'-front-master.webp';
+  }
   async function mount(box) {
     const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');
     const gl=canvas.getContext('webgl',{alpha:true,antialias:true});
-    if(!gl)return;
+    if(!gl){showStatic(box);return;}
     const program=gl.createProgram();
     for(const [type,source] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
       const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);gl.attachShader(program,shader);
     }
     gl.linkProgram(program);
-    if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)){showStatic(box);return;}
     gl.useProgram(program);
     const mesh=await loadMesh();
     const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,mesh.vertices,gl.STATIC_DRAW);
@@ -156,10 +169,14 @@
       else pitch=Math.max(-.85,Math.min(.85,pitch+(e.key==='ArrowUp'?-.15:.15)));
       draw();
     };
-    canvas.addEventListener('webglcontextlost',()=>box.classList.remove('ready'));
+    canvas.addEventListener('webglcontextlost',()=>showStatic(box));
   }
   const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);mount(entry.target).catch(()=>entry.target.classList.remove('ready'));}
+    for(const entry of entries)if(entry.isIntersecting){observer.unobserve(entry.target);mount(entry.target).catch(()=>showStatic(entry.target));}
   },{rootMargin:'250px'});
   document.querySelectorAll('.pouch-turntable').forEach(box=>{enableInspect(box);observer.observe(box);});
+  document.querySelectorAll('[data-pouch-inspect]').forEach(button=>{
+    const box=document.querySelector('.pouch-turntable[data-color="'+button.dataset.pouchInspect+'"]');
+    if(box)button.addEventListener('click',()=>inspect(box,button));
+  });
 })();
