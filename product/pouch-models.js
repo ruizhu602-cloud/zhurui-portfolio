@@ -1,4 +1,8 @@
 (() => {
+  const cameraPerspective = 0.04;
+  const pouchWidth = 1.045;
+  const defaultYaw = -0.17;
+  const defaultPitch = 0.04;
   const footContour = [
     [-0.6045, -1.0082, -0.1382], [-0.6045, -1.0082, 0.124], [-0.5989, -1.0084, -0.1756], [-0.5989, -1.0084, 0.1615],
     [-0.5966, -1.0084, -0.1845], [-0.5966, -1.0084, 0.1704], [-0.5936, -1.007, -0.1903], [-0.5936, -1.007, 0.1767],
@@ -10,32 +14,54 @@
   ];
   const vertexSource = `
     attribute vec3 pos,norm; attribute vec2 uv; attribute float side;
-    uniform vec2 angles; uniform float aspect;
+    uniform vec2 angles;
+    uniform vec4 camera;
     varying highp vec2 tex; varying mediump vec3 normal; varying mediump float face;
     void main(){
       float c=cos(angles.x),s=sin(angles.x),h=cos(angles.y),k=sin(angles.y);
       mat3 rot=mat3(1.,0.,0.,0.,h,k,0.,-k,h)*mat3(c,0.,-s,0.,1.,0.,s,0.,c);
-      vec3 p=rot*pos; float scale=.85*min(1.,aspect/.69);
-      gl_Position=vec4(p.x*scale/aspect,p.y*scale,-p.z*.23,1.-p.z*.09);
-      normal=rot*norm;tex=uv;face=side;
+      vec3 p=rot*vec3(pos.x*camera.w,pos.yz);
+      gl_Position=vec4(p.x*camera.x/camera.y,p.y*camera.x,-p.z*.23,1.-p.z*camera.z);
+      normal=rot*vec3(norm.x/camera.w,norm.yz);
+      tex=uv;
+      face=side;
     }`;
   const fragmentSource = `
     precision mediump float;
     uniform sampler2D front,back;
     varying highp vec2 tex; varying mediump vec3 normal; varying mediump float face;
+    float band(float point,float center,float width){
+      float distance=(point-center)/width;
+      return exp(-distance*distance);
+    }
     void main(){
-      vec3 paper=vec3(.92,.86,.76);
-      if(face>.5 && face<1.5)paper=texture2D(front,tex).rgb;
-      if(face<-.5)paper=texture2D(back,tex).rgb;
-      if(face>1.5){
+      vec3 paper=vec3(.91,.86,.77);
+      float relief=0.;
+      bool printedFront=face>.5 && face<1.5;
+      bool printedBack=face<-.5;
+      if(printedFront || printedBack){
+        if(printedFront)paper=texture2D(front,tex).rgb;
+        else paper=texture2D(back,tex).rgb;
+        // Pressed grooves stay above the artwork and fade before the side welds.
+        float across=smoothstep(.025,.065,tex.x)*(1.-smoothstep(.935,.975,tex.x));
+        float seal=.013*band(tex.y,.027,.004)-.022*band(tex.y,.035,.004)
+                  +.012*band(tex.y,.047,.005)-.015*band(tex.y,.054,.005);
+        float zipper=.021*band(tex.y,.076,.005)-.030*band(tex.y,.083,.004);
+        relief=(seal+zipper)*across;
+      }else if(face>1.5){
         float rim=min(min(tex.x,1.-tex.x),min(tex.y,1.-tex.y));
-        float seam=exp(-pow(abs(tex.y-.5)/.016,2.));
+        float seam=band(tex.y,.5,.016);
         float weld=1.-smoothstep(.014,.028,rim);
-        paper*=1.-.10*seam-.08*weld;
+        relief=-.15*seam-.10*weld;
       }
-      vec3 n=normalize(normal),l=normalize(vec3(-.52,.67,.9));
-      float light=max(0.,dot(n,l));
-      gl_FragColor=vec4(paper*(.62+.38*light)+paper*.026*pow(max(0.,dot(n,normalize(l+vec3(0.,0.,1.)))),24.),1.);
+      vec3 n=normalize(normal);
+      vec3 key=normalize(vec3(-.50,.66,.86));
+      vec3 fill=normalize(vec3(.68,.12,.76));
+      float illumination=.67+.25*max(0.,dot(n,key))+.12*max(0.,dot(n,fill))+relief;
+      float sheen=.018*pow(max(0.,dot(n,normalize(key+vec3(0.,0.,1.)))),18.);
+      // Shade in approximate linear light to preserve the cream and ink of the source prints.
+      vec3 color=paper*sqrt(clamp(illumination,.42,1.)) + paper*sheen;
+      gl_FragColor=vec4(color,1.);
     }`;
 
   const assetPath = (color, side) => `assets/solo-${color}-${side}-master.webp`;
@@ -91,9 +117,13 @@
     return program;
   }
 
-  function setContactShadow(box, yaw, pitch, ratio) {
+  function viewScale(aspect) {
+    // Reserve room for both ends of the bag even during a full turn at maximum pitch.
+    return 0.74 * Math.min(1, aspect / 0.76);
+  }
+
+  function setContactShadow(box, yaw, pitch, ratio, scale) {
     // Project the standing edge into the same view as the model.
-    const scale = 0.85 * Math.min(1, ratio / 0.69);
     const cosYaw = Math.cos(yaw);
     const sinYaw = Math.sin(yaw);
     const cosPitch = Math.cos(pitch);
@@ -101,9 +131,10 @@
     let bottom = -Infinity;
     let left = Infinity;
     let right = -Infinity;
-    for (const [x, y, z] of footContour) {
+    for (const [localX, y, z] of footContour) {
+      const x = localX * pouchWidth;
       const depth = -sinYaw * x + cosYaw * z;
-      const camera = 1 - (sinPitch * y + cosPitch * depth) * 0.09;
+      const camera = 1 - (sinPitch * y + cosPitch * depth) * cameraPerspective;
       const projectedX = 50 + 50 * scale * (cosYaw * x + sinYaw * z) / (ratio * camera);
       const projectedY = 50 - 50 * scale * (cosPitch * y - sinPitch * depth) / camera;
       bottom = Math.max(bottom, projectedY);
@@ -113,7 +144,7 @@
     box.style.setProperty('--foot-y', `${bottom}%`);
     box.style.setProperty('--foot-x', `${(left + right) / 2}%`);
     box.style.setProperty('--foot-width', `${right - left}%`);
-    box.style.setProperty('--foot-opacity', Math.max(0.08, 1 - 1.2 * Math.abs(pitch)));
+    box.style.setProperty('--foot-opacity', Math.max(0, 0.8 - Math.abs(pitch)));
   }
 
   function makeRenderer(box, canvas, gl, program, mesh, prints, isExpanded) {
@@ -147,10 +178,10 @@
       gl.uniform1i(gl.getUniformLocation(program, side), index);
       return texture;
     });
-    const aspectLocation = gl.getUniformLocation(program, 'aspect');
+    const cameraLocation = gl.getUniformLocation(program, 'camera');
     const anglesLocation = gl.getUniformLocation(program, 'angles');
-    let yaw = box.dataset.color === 'teal' ? -0.40 : 0.40;
-    let pitch = -0.075;
+    let yaw = defaultYaw;
+    let pitch = defaultPitch;
     let width = box.clientWidth;
     let height = box.clientHeight;
     let frame = 0;
@@ -186,10 +217,11 @@
       const highDetail = expanded && pixelHeight > 1600 && textureLimit > 2048;
       if (detailLevel !== Number(highDetail)) uploadPrints(highDetail);
       const ratio = pixelWidth / pixelHeight;
-      setContactShadow(box, yaw, pitch, ratio);
+      const scale = viewScale(ratio);
+      setContactShadow(box, yaw, pitch, ratio, scale);
       gl.viewport(0, 0, pixelWidth, pixelHeight);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform1f(aspectLocation, ratio);
+      gl.uniform4f(cameraLocation, scale, ratio, cameraPerspective, pouchWidth);
       gl.uniform2f(anglesLocation, yaw, pitch);
       gl.drawElements(gl.TRIANGLES, mesh.indices.length, gl.UNSIGNED_SHORT, 0);
     }

@@ -345,7 +345,7 @@ function initShowcaseScripts() {
   }, { rootMargin: '480px 0px' });
   const showcases = [
     ['#tote-heading', '#tote-heading', 'tote.js?v=showcase-3'],
-    ['.pouch-models', '#solo-pouch-3d', 'pouch-models.js?v=showcase-3'],
+    ['.pouch-models', '#solo-pouch-3d', 'pouch-models.js?v=studio-pouch-4'],
     ['#solo-cups', '#solo-cups', 'cup-models.js?v=showcase-3']
   ];
   for (const [selector, anchor, source] of showcases) {

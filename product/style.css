@@ -557,11 +557,11 @@ body > header {
   left: var(--foot-x,50%);
   top: var(--foot-y,90%);
   width: var(--foot-width,46%);
-  height: 3%;
-  transform: translate(-50%,-60%);
+  height: 4%;
+  transform: translate(-50%,-52%);
   border-radius: 50%;
   opacity: var(--foot-opacity,1);
-  background: radial-gradient(ellipse,#4c3e3090 0%,#65534550 42%,transparent 74%);
+  background: radial-gradient(ellipse,#39332d58 0%,#39332d25 40%,transparent 72%);
   pointer-events: none;
 }
 
@@ -1638,7 +1638,11 @@ small,
 }
 
 .pouch-turntable {
-  background: #e5e5e7;
+  background: #ededef;
+}
+
+.studio-extra {
+  margin-top: 16px;
 }
 
 .pouch-models figcaption {
