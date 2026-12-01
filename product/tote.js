@@ -304,5 +304,5 @@
   mount.classList.add('ready');
   canvas.hidden = false;
   controls.hidden = false;
-  caption.textContent = "拖动或按方向键，观察袋口、侧褶和包底。";
+  caption.textContent = '拖动或按方向键旋转';
 })();

@@ -13,7 +13,6 @@ function initBagGallery(gallery) {
   const rail = stage.querySelector('.rail');
   const name = gallery.querySelector('#name');
   const detail = gallery.querySelector('#desc');
-  const count = gallery.querySelector('#count');
   const total = designs.length;
   const slots = [rail.firstElementChild];
   const images = [slots[0].querySelector('img')];
@@ -88,7 +87,6 @@ function initBagGallery(gallery) {
     selected = index;
     name.textContent = designs[index][1];
     detail.textContent = designs[index][2];
-    count.textContent = `${index + 1} / ${total}`;
   }
 
   function snap(target) {
@@ -192,12 +190,11 @@ function initFeaturedProjects() {
   const buttons = [...hero.querySelectorAll('.hero-picker button')];
   const images = [...hero.querySelectorAll('.hero-images i')];
   const title = hero.querySelector('.caption h2');
-  const subtitle = hero.querySelector('.caption > p');
   const description = hero.querySelector('.hero-description');
   const link = hero.querySelector('.cta');
   const projects = [
-    ['wangye', 'WANGYE', '包袋概念设计 · 场景效果图', '#concept', '让角色纹样，走入日常。'],
-    ['solo', 'SOLO', '咖啡包装设计 · 场景效果图', '#solo', '从一袋咖啡，到每一杯日常。']
+    ['wangye', 'WANGYE', '角色纹样通勤托特包', '#concept'],
+    ['solo', 'SOLO', '咖啡豆包装与外带杯', '#solo']
   ];
   let soloCover;
   let requestedProject = 0;
@@ -221,10 +218,9 @@ function initFeaturedProjects() {
       images[1].style.backgroundImage = 'url("assets/solo-hero.webp")';
     }
     if (requestedProject !== index) return;
-    const [project, name, line, target, summary] = projects[index];
+    const [project, name, summary, target] = projects[index];
     hero.dataset.project = project;
     title.textContent = name;
-    subtitle.textContent = line;
     description.textContent = summary;
     link.href = target;
     images.forEach((image, i) => image.classList.toggle('shown', i === index));
@@ -280,7 +276,7 @@ function initPageNavigation() {
   for (const [container, selector, travel] of [
     ['.hero', '.hero-images', 65], ['.product-feature', 'img', 23],
     ['.study figure', 'img', 10], ['.stage', '.rail', 12],
-    ['.cup-track', 'figure', 8], ['footer', 'small, h2', 10]
+    ['.cup-track', 'figure', 8], ['footer', 'h2', 10]
   ]) {
     for (const scene of document.querySelectorAll(container)) {
       const nodes = [...scene.querySelectorAll(selector)];
@@ -344,7 +340,7 @@ function initShowcaseScripts() {
     }
   }, { rootMargin: '480px 0px' });
   const showcases = [
-    ['#tote-heading', '#tote-heading', 'tote.js?v=showcase-3'],
+    ['#tote-heading', '#tote-heading', 'tote.js?v=focused-copy-1'],
     ['.pouch-models', '#solo-pouch-3d', 'pouch-models.js?v=studio-pouch-4'],
     ['#solo-cups', '#solo-cups', 'cup-models.js?v=showcase-3']
   ];

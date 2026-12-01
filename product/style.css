@@ -110,10 +110,6 @@ h2 {
   justify-content: center;
 }
 
-.controls span {
-  margin-left: 14px;
-}
-
 .detail {
   text-align: center;
 }
@@ -344,10 +340,6 @@ figure {
   }
 }
 
-.cups h4 {
-  margin: 2rem 0 .8rem;
-}
-
 .cup-track {
   display: flex;
   overflow-x: auto;
@@ -395,10 +387,6 @@ figure {
 
   .hero-images {
     inset: -66px 0;
-  }
-
-  footer small.depth-layer {
-    display: inline-block;
   }
 
   @media (max-width: 700px) {
@@ -673,11 +661,6 @@ body > header {
   padding: 8%;
 }
 
-.variants span {
-  display: block;
-  margin-top: .25rem;
-}
-
 .specs {
   grid-template-columns: repeat(3,minmax(0,1fr));
 }
@@ -836,10 +819,6 @@ body > header {
 
 .shape-options figcaption {
   padding-top: .75rem;
-}
-
-.shape-options small {
-  letter-spacing: .04em;
 }
 
 .shape-options h4 {
@@ -1065,14 +1044,6 @@ body > header {
   white-space: nowrap;
 }
 
-.brand span {
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  margin-left: 14px;
-  color: var(--secondary);
-}
-
 header nav {
   gap: 28px;
   font-size: 14px;
@@ -1106,12 +1077,6 @@ header nav .nav-resume {
   color: var(--action);
 }
 
-.nav-resume span {
-  font-size: 10px;
-  margin-left: 5px;
-  font-weight: 600;
-}
-
 .reading-progress {
   height: 2px;
   background: var(--action);
@@ -1124,18 +1089,6 @@ header nav .nav-resume {
   max-width: var(--page-width);
   margin: auto;
   padding: 54px 5vw 48px;
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 32px;
-}
-
-.eyebrow {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--secondary);
-  margin: 0 0 12px;
-  letter-spacing: .01em;
 }
 
 .portfolio-intro h1 {
@@ -1145,17 +1098,6 @@ header nav .nav-resume {
   line-height: 1.2;
   margin: 0;
   text-wrap: balance;
-}
-
-.intro-note p {
-  font-size: 17px;
-  line-height: 1.65;
-  margin: 0 0 12px;
-}
-
-.intro-note span {
-  font-size: 12px;
-  color: var(--secondary);
 }
 
 .hero {
@@ -1172,14 +1114,6 @@ header nav .nav-resume {
   max-width: 80%;
 }
 
-.caption > p {
-  font-size: 14px;
-  font-weight: 400;
-  letter-spacing: .025em;
-  margin: 0 0 16px;
-  color: #f0f0f2;
-}
-
 .caption h2 {
   font-size: clamp(56px,7vw,96px);
   font-weight: 600;
@@ -1193,7 +1127,7 @@ header nav .nav-resume {
   line-height: 1.35;
   font-weight: 400;
   letter-spacing: 0;
-  margin-bottom: 26px;
+  margin: 0 0 26px;
 }
 
 .cta {
@@ -1268,14 +1202,6 @@ h3 {
   font-weight: 600;
   letter-spacing: -.015em;
   text-wrap: balance;
-}
-
-small,
-.project-label {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .025em;
-  color: var(--secondary);
 }
 
 .product-intro {
@@ -1372,10 +1298,11 @@ small,
   font-weight: 600;
 }
 
-.controls span {
-  font-size: 13px;
+.gallery-credit {
+  margin: 10px auto 0;
+  text-align: center;
   color: var(--secondary);
-  font-variant-numeric: tabular-nums;
+  font-size: 13px;
 }
 
 .series-step {
@@ -1477,11 +1404,6 @@ small,
   background: var(--panel);
 }
 
-.shape-options small {
-  font-size: 12px;
-  color: var(--secondary);
-}
-
 .shape-options h4 {
   font-size: 19px;
   font-weight: 600;
@@ -1517,10 +1439,6 @@ small,
   border-color: var(--line);
 }
 
-.wangye-close p {
-  max-width: 40em;
-}
-
 .selection {
   padding-top: 32px;
   padding-bottom: 80px;
@@ -1538,17 +1456,6 @@ small,
   font-weight: 400;
   min-height: 44px;
   color: var(--action);
-}
-
-.variants b {
-  font-weight: 600;
-  font-size: 15px;
-}
-
-.variants span {
-  font-size: 13px;
-  color: var(--secondary);
-  line-height: 1.7;
 }
 
 #works {
@@ -1673,16 +1580,13 @@ small,
   color: #55555b;
 }
 
-.cups h4 {
-  font-weight: 400;
-  font-size: 15px;
-  color: var(--secondary);
-  margin-top: 32px;
-}
-
 .cup-track {
   background: #fff;
   padding: 24px 0;
+}
+
+.cups .cup-track ~ .cup-track {
+  margin-top: 28px;
 }
 
 .grid .active-cup {
@@ -1698,24 +1602,12 @@ footer {
   color: #f5f5f7;
 }
 
-footer small {
-  color: #aaaab0;
-  font-weight: 400;
-}
-
 footer h2 {
   font-size: 48px;
   margin: 20px 0;
 }
 
-footer .about-intro {
-  font-size: 22px;
-  line-height: 1.5;
-  margin: 0 0 24px;
-  max-width: 32em;
-}
-
-footer > p:not(.about-intro) {
+footer > p {
   font-size: 14px;
   color: #aaaab0;
 }
@@ -1724,14 +1616,6 @@ footer a {
   color: #2997ff;
   text-decoration: none;
   font-size: 15px;
-}
-
-.credit {
-  padding-top: 28px;
-  border-top: 1px solid #38383a;
-  margin-top: 40px;
-  max-width: 48em;
-  line-height: 1.7;
 }
 
 @media (hover: hover) {
@@ -1770,15 +1654,6 @@ footer a {
 @media (max-width: 900px) {
   .portfolio-intro {
     padding-block: 40px;
-    gap: 24px;
-  }
-
-  .intro-note p {
-    font-size: 15px;
-  }
-
-  .intro-note span {
-    font-size: 11px;
   }
 
   .product-intro {
@@ -1815,48 +1690,17 @@ footer a {
     font-size: 19px;
   }
 
-  .brand span {
-    display: none;
-  }
-
   header nav {
     gap: 16px;
     font-size: 12px;
   }
 
-  .nav-resume span {
-    display: none;
-  }
-
   .portfolio-intro {
-    display: block;
     padding: 34px 5vw;
   }
 
-  .eyebrow {
-    font-size: 12px;
-    margin-bottom: 12px;
-  }
-
   .portfolio-intro h1 {
-    font-size: 38px;
-  }
-
-  .intro-note {
-    margin-top: 18px;
-  }
-
-  .intro-note p {
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-
-  .intro-note p br {
-    display: none;
-  }
-
-  .intro-note span {
-    font-size: 11px;
+    font-size: clamp(27px,8vw,38px);
   }
 
   .hero {
@@ -1875,11 +1719,6 @@ footer a {
   .caption h2 {
     font-size: 56px;
     margin-bottom: 14px;
-  }
-
-  .caption > p {
-    font-size: 12px;
-    margin-bottom: 12px;
   }
 
   .hero-description {
@@ -1997,11 +1836,6 @@ footer a {
     font-size: 15px;
   }
 
-  .controls span {
-    font-size: 12px;
-    margin-left: 9px;
-  }
-
   .series-step {
     font-size: 12px;
     padding: 10px 14px;
@@ -2096,10 +1930,6 @@ footer a {
     padding-bottom: 56px;
   }
 
-  .variants span {
-    font-size: 13px;
-  }
-
   .portrait-study p {
     font-size: 15px;
   }
@@ -2177,17 +2007,10 @@ footer a {
     font-size: 40px;
   }
 
-  footer .about-intro {
-    font-size: 20px;
-  }
-
   footer a {
     overflow-wrap: anywhere;
   }
 
-  .credit {
-    font-size: 12px!important;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
