@@ -1,0 +1,30 @@
+.contact-copy {
+  min-height: 44px;
+  min-inline-size: 4.15rem;
+  padding-inline: .3rem;
+  border: 0;
+  background: transparent;
+  color: var(--contact-blue, var(--blue-hover));
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.contact-copy:hover, .contact-copy:active { text-decoration: underline; text-underline-offset: .2em; }
+.wechat-contact { margin-top: .25rem; }
+.wechat-account { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .7rem; }
+.wechat-label { color: var(--contact-muted, var(--secondary)); font-size: .94rem; }
+.wechat-account strong { margin-inline-start: .28rem; font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.wechat-account .contact-copy { min-inline-size: 5rem; }
+.wechat-qr summary {
+  width: fit-content;
+  min-height: 44px;
+  border-radius: 4px;
+  color: var(--contact-blue, var(--blue-hover));
+  font-size: .9rem;
+  font-weight: 550;
+  line-height: 44px;
+  cursor: pointer;
+}
+.wechat-qr summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.wechat-qr summary:focus-visible { outline: 3px solid var(--contact-blue, var(--blue)); outline-offset: 4px; }
+.wechat-qr:not([open]) img { display: none; }
+.wechat-qr img { width: min(100%, 14rem); height: auto; margin-block: .18rem .8rem; border-radius: .6rem; }

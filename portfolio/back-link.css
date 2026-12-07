@@ -1,0 +1,24 @@
+.case-back, .home-top {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: .38rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: .85rem;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--blue-hover);
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.case-back:hover, .case-back:active, .home-top:hover, .home-top:active {
+  background: #e8f1fb;
+  text-decoration: none;
+}
+@media (max-width: 380px) {
+  .case-back { padding-inline: .65rem; }
+  .case-back-suffix { display: none; }
+}

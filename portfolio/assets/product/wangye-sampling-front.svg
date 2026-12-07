@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="0 0 560 720" role="img" aria-labelledby="front-title front-description">
+  <title id="front-title">米白单花托特包正视打样示意</title>
+  <desc id="front-description">拟定成品正面宽三百二十毫米，袋身高四百二十毫米。花形压到左与底边，方孔圆纹居右上。提手接点是拟加固区，净高待样包实测。</desc>
+  <defs>
+    <clipPath id="front-print-area"><rect x="112" y="203" width="316" height="414"/></clipPath>
+    <marker id="front-arrow" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 8 4 L 0 8 Z" fill="#596b77"/>
+    </marker>
+  </defs>
+  <rect width="560" height="720" fill="#f5f5f7"/>
+  <path d="M193 235 V142 C193 87 228 59 270 59 C313 59 347 87 347 142 V235 H328 V142 C328 99 304 78 270 78 C237 78 212 99 212 142 V235 Z" fill="#8196a2" stroke="#425b6b" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="110" y="200" width="320" height="420" fill="#eee6d7"/>
+  <g clip-path="url(#front-print-area)">
+    <path d="M66 501 C66 468 83 440 113 431 C137 420 162 432 176 453 C188 431 214 421 239 433 C269 447 279 475 267 500 C292 501 313 525 313 551 C313 580 295 600 272 606 C270 636 249 655 223 655 C201 655 185 645 173 628 C141 653 101 638 94 603 C66 597 49 575 49 550 C49 528 56 511 66 501 Z" fill="#284d7a"/>
+    <path d="M75 518 C68 493 80 466 108 461 C128 456 152 467 168 485 C184 464 205 459 222 469 C249 484 240 509 233 523 C265 519 282 531 283 553 C282 581 256 591 236 583 C242 609 226 628 208 629 C188 630 175 616 169 600 C146 624 120 615 107 599 C96 586 101 568 107 552 C85 554 75 538 75 518 Z" fill="#eee6d7"/>
+    <circle cx="182" cy="545" r="43" fill="#284d7a"/>
+    <circle cx="375" cy="281" r="24" fill="none" stroke="#284d7a" stroke-width="3.2"/>
+    <rect x="368" y="274" width="14" height="14" fill="none" stroke="#284d7a" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke-linejoin="round">
+    <rect x="110" y="200" width="320" height="420" stroke="#425b6b" stroke-width="4"/>
+    <path d="M111 217 H429" stroke="#71848f" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <path d="M183 206 H222 V248 H183 Z M318 206 H357 V248 H318 Z" stroke="#657c8b" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="M186 209 L219 246 M186 246 L219 209 M320 209 L354 246 M320 246 L354 209" stroke="#8b9ba4" stroke-width="1"/>
+  </g>
+  <g fill="none" stroke="#596b77" stroke-width="1.4">
+    <path d="M110 628 V670 M430 628 V670 M100 200 H48 M100 620 H48"/>
+    <line x1="110" y1="656" x2="430" y2="656" marker-start="url(#front-arrow)" marker-end="url(#front-arrow)"/>
+    <line x1="62" y1="200" x2="62" y2="620" marker-start="url(#front-arrow)" marker-end="url(#front-arrow)"/>
+    <path d="M270 78 H388 V44 H441 M357 229 H458 V169 H487"/>
+  </g>
+  <g fill="#283741" font-family="-apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">
+    <text x="314" y="31" font-size="20">提手净高待试提</text>
+    <text x="480" y="132" font-size="20" text-anchor="middle">提手接点</text>
+    <text x="480" y="156" font-size="18" text-anchor="middle">拟加固区</text>
+    <text x="270" y="691" font-size="23" text-anchor="middle">320 mm</text>
+    <text x="30" y="410" font-size="23" text-anchor="middle" transform="rotate(-90 30 410)">420 mm</text>
+  </g>
+</svg>

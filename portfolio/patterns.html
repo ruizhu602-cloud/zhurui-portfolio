@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>WANGYE 纹样重绘 · 朱睿作品集</title>
+    <link rel="stylesheet" href="home.css">
+    <style>
+      .pat-intro { padding-block: clamp(2.4rem, 5vw, 4rem) 1.5rem; }
+      .pat-intro p { margin-top: .8rem; max-width: 40em; font-size: 1.05rem; }
+      .pat-note { display: inline-block; margin-top: 1rem; padding: .2rem .75rem; border-radius: 999px; background: #eaf3fb; color: #0054aa; font-size: .875rem; font-weight: 600; }
+      .pat-block { padding-block: 1.5rem clamp(2.4rem, 5vw, 4rem); }
+      .pat-block h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin-bottom: 1.1rem; }
+      .symbols img { width: 100%; border-radius: 18px; }
+      .swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.75rem, 1.6vw, 1.25rem); }
+      .swatch img { width: 100%; aspect-ratio: 1; border-radius: 16px; }
+      .swatch figcaption strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: .15rem; }
+      .applied { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); }
+      .applied figure { background: var(--panel); border-radius: 18px; padding: 1rem; }
+      .applied img { width: 100%; max-height: 560px; object-fit: contain; }
+      @media (max-width: 860px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="case-back" href="cases/wangye.html#pattern" aria-label="返回王也案例的纹样章节"><span aria-hidden="true">←</span><span>返回<span class="case-back-suffix">案例</span></span></a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="index.html#featured">精选项目</a>
+          <a href="index.html#project-index">项目目录</a>
+          <a href="resume.html?from=patterns">简历</a>
+          <a class="header-contact" href="index.html#contact">联系</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="shell pat-intro">
+        <h1>WANGYE 新版纹样</h1>
+        <p>沿用课程纹样册里的蓝白花、方孔圆纹和云，重画为几何矢量，统一线宽和配色，再组合成四组可平铺的纹样。颜色取自打样交接图的深蓝、米白和灰蓝。</p>
+        <span class="pat-note">矢量重绘 · 概念方案</span>
+      </section>
+      <section class="shell pat-block" aria-labelledby="s-title">
+        <h2 id="s-title">三个基础符号</h2>
+        <figure class="symbols"><img src="assets/pattern/symbols.svg" width="720" height="200" alt="蓝白花、方孔圆纹、云三个基础符号"></figure>
+      </section>
+      <section class="shell pat-block" aria-labelledby="p-title">
+        <h2 id="p-title">四组平铺纹样</h2>
+        <div class="swatches">
+        <figure class="swatch">
+          <img src="assets/pattern/pattern-a.svg" width="600" height="600" alt="花钱交错纹样平铺">
+          <figcaption><strong>花钱交错</strong>花与方孔圆纹棋盘交错，保留两者 2∶1 的尺度差。适合满版袋身。</figcaption>
+        </figure>
+        <figure class="swatch">
+          <img src="assets/pattern/pattern-b.svg" width="600" height="600" alt="铜钱连环纹样平铺">
+          <figcaption><strong>铜钱连环</strong>两枚圆纹叠压成一组，沿对角线重复。</figcaption>
+        </figure>
+        <figure class="swatch">
+          <img src="assets/pattern/pattern-c.svg" width="600" height="600" alt="云纹散点纹样平铺">
+          <figcaption><strong>云纹散点</strong>云与小圆纹错落排布，密度较低，留出呼吸感。适合侧片或包装纸。</figcaption>
+        </figure>
+        <figure class="swatch">
+          <img src="assets/pattern/pattern-d.svg" width="600" height="600" alt="大花裁切纹样平铺">
+          <figcaption><strong>大花裁切</strong>放大花形并跨越边界裁切，只露出花瓣局部。适合单品主视觉与外包装。</figcaption>
+        </figure>
+        </div>
+      </section>
+      <section class="shell pat-block" aria-labelledby="a-title">
+        <h2 id="a-title">放到托特包正面</h2>
+        <div class="applied">
+          <figure><img src="assets/pattern/tote-a.svg" width="540" height="680" alt="花钱交错纹样的托特包正面平面示意"><figcaption>花钱交错 · 满版 · 平面示意</figcaption></figure>
+          <figure><img src="assets/pattern/tote-d.svg" width="540" height="680" alt="大花裁切纹样的托特包正面平面示意"><figcaption>大花裁切 · 满版 · 平面示意</figcaption></figure>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
