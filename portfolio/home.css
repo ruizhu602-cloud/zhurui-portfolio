@@ -90,6 +90,8 @@ h3 { font-size: clamp(1.85rem, 3.3vw, 3rem); letter-spacing: -.035em; }
 .project-media { display: grid; align-items: center; justify-content: center; padding: clamp(.9rem, 2.4vw, 1.85rem); }
 .project-media img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
 .pilot-media { grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: .55rem; background: #eef0f2; }
+.great-cold-media { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; background: #e9eef3; }
+.great-cold-media img { border-radius: 6px; }
 .pilot-main { aspect-ratio: 1; max-height: 21rem; }
 .pilot-expressions { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .45rem; justify-self: start; height: min(24vw, 21rem); }
 .pilot-expressions img { aspect-ratio: 1; }
@@ -155,6 +157,7 @@ h3 { font-size: clamp(1.85rem, 3.3vw, 3rem); letter-spacing: -.035em; }
   .feature-cover img { object-position: 95% center; }
   .feature-cover figcaption { bottom: .5rem; left: .65rem; padding: .18rem .35rem; border-radius: 4px; background: rgb(29 29 31 / .8); }
   .pilot-media { padding: .7rem min(4vw, 1rem); }
+  .great-cold-media { padding: .75rem min(4vw, 1rem); gap: .45rem; }
   .pilot-main { max-height: 16rem; }
   .pilot-expressions { height: min(52vw, 14.5rem); }
   .solo-cover-art { aspect-ratio: 1.56; }
