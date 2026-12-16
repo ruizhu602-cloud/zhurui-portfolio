@@ -82,12 +82,14 @@
     const y = window.scrollY, vh = window.innerHeight;
     const max = Math.max(1, root.scrollHeight - vh);
     bar.style.transform = 'scaleX(' + clamp(y / max).toFixed(4) + ')';
-    const strength = (window.innerWidth <= 650 ? 0.6 : 1) * 2.6;
+    const w = window.innerWidth;
+    // desktop: moderate; tablet: light; phone: off (avoids covering text)
+    const strength = w <= 650 ? 0 : w <= 900 ? 0.8 : 1.4;
     targets.forEach(({ el, k, max }) => {
       const r = el.getBoundingClientRect();
       if (r.bottom < -200 || r.top > vh + 200) return;
       const d = (r.top + r.height / 2) - vh / 2;
-      el.style.translate = '0 ' + clamp(d * k * strength, -max, max).toFixed(1) + 'px';
+      el.style.translate = strength ? '0 ' + clamp(d * k * strength, -max * 0.6, max * 0.6).toFixed(1) + 'px' : '';
     });
     if (chapterEl) {
       let cur = 0;
