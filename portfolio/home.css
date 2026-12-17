@@ -83,6 +83,10 @@ h3 { font-size: clamp(1.85rem, 3.3vw, 3rem); letter-spacing: -.035em; }
 
 .featured-secondary { display: grid; gap: clamp(.9rem, 1.8vw, 1.4rem); margin-top: clamp(.9rem, 1.8vw, 1.4rem); }
 .split-project { min-height: clamp(18rem, 31vw, 25rem); grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); background: var(--panel); }
+.muyun-project { background: #f6f3ee; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); }
+.muyun-project .project-copy { grid-area: 1 / 2; }
+.muyun-cover { grid-area: 1 / 1; display: grid; background: #efe9dd; align-items: center; }
+.muyun-cover img { width: 100%; }
 .solo-project { grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); }
 .solo-project .project-copy { grid-column: 2; grid-row: 1; }
 .solo-cover-art { grid-column: 1; grid-row: 1; position: relative; min-width: 0; overflow: hidden; background: #e9dfce; }
@@ -173,6 +177,9 @@ h3 { font-size: clamp(1.85rem, 3.3vw, 3rem); letter-spacing: -.035em; }
 }
 
 @media (max-width: 355px) {
+  .project-jumps { gap: .5rem; }
+  .project-jumps a { font-size: .78rem; }
+  .featured-heading h2 { font-size: .95rem; }
   .contact-email { gap: 0 .42rem; font-size: .94rem; }
 }
 

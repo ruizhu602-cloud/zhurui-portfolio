@@ -1,0 +1,144 @@
+/* 牧云小羊 · a sky-coloured cover and four editorial spreads */
+:root {
+  --mu-ink: #253e58;
+  --mu-blue: #506d88;
+  --mu-peach: #d07b41;
+  --mu-rule: #dce1e5;
+  --mu-gutter: clamp(1.7rem, 4vw, 4.3rem);
+  --mu-space: clamp(4rem, 7.5vw, 7.25rem);
+  --mu-serif: Georgia, 'Times New Roman', serif;
+}
+main { color: var(--mu-ink); }
+main p, main figcaption { color: #505e6b; }
+.mu-cover { background: linear-gradient(150deg, #e0ecf4, #fbf5eb 60%, #f8ebd9); overflow: hidden; }
+.mu-front { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(34rem, 51vw, 43rem); }
+.mu-title { padding: 3rem 0 3rem 2.2%; }
+.mu-label { display: flex; align-items: center; gap: 1rem; font-size: .84rem; letter-spacing: .12em; font-weight: 550; color: var(--mu-blue); }
+.mu-label span { width: 2rem; height: 1px; background: currentColor; }
+.mu-title h1 { position: relative; width: fit-content; font-weight: 800; font-size: clamp(3.6rem, 7.25vw, 6.5rem); letter-spacing: -.055em; margin: .38em 0 .05em; }
+.mu-title svg { position: absolute; width: .46em; top: -.14em; right: -.58em; color: #e19556; }
+.mu-edition { display: flex; align-items: center; gap: 1.1rem; color: var(--mu-blue); font-size: clamp(.95rem, 1.38vw, 1.22rem); letter-spacing: .17em; }
+.mu-edition span { font: italic clamp(1.95rem, 3.15vw, 3rem)/1.3 var(--mu-serif); letter-spacing: -.04em; }
+.mu-story { margin: clamp(1.7rem, 3.25vw, 3.25rem) 0; color: #3a4b5b; font-size: clamp(1rem, 1.42vw, 1.3rem); line-height: 1.96; }
+.mu-credit { display: flex; align-items: center; font-size: .82rem; letter-spacing: .045em; }
+.mu-credit span { border-left: 1px solid #acb6ba; margin-left: 1.1rem; padding-left: 1.1rem; line-height: 1; }
+.mu-kv {
+  position: absolute; right: -3.6%; top: 0; width: min(57%, 47vw, 40rem); height: 100%; object-fit: cover; object-position: 50% 89%; z-index: -1;
+  mask-image: linear-gradient(to right, transparent, #000 11%, #000 91%, transparent);
+}
+.mu-contents { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--mu-rule); }
+.mu-contents a { display: flex; justify-content: center; align-items: center; gap: 1rem; color: var(--mu-ink); font-size: .96rem; min-height: 5rem; font-weight: 550; }
+.mu-contents a:hover { color: var(--mu-blue); }
+.mu-contents span { font: italic 1.33rem var(--mu-serif); color: var(--mu-blue); }
+.mu-section { padding-block: var(--mu-space); }
+.mu-intro { display: grid; grid-template-columns: 1fr 1.18fr; gap: var(--mu-gutter); align-items: end; margin-bottom: clamp(1.8rem, 3.8vw, 3.4rem); }
+.mu-intro h2 { font-weight: 700; line-height: 1.22; font-size: clamp(1.85rem, 3.3vw, 2.9rem); letter-spacing: -.045em; }
+.mu-intro > p, .mu-pack div > p, .mu-look p { line-height: 1.92; text-wrap: pretty; font-size: clamp(.96rem, 1.21vw, 1.1rem); }
+.mu-kicker { display: flex; align-items: center; gap: 1.05rem; text-transform: uppercase; color: var(--mu-blue); font: 600 .72rem/1.5 Arial, sans-serif; letter-spacing: .16em; margin-bottom: .95rem; }
+.mu-kicker span { display: flex; align-items: center; gap: .9rem; color: #a95920; font: italic 1.48rem var(--mu-serif); letter-spacing: 0; }
+.mu-kicker span::after { content: ''; height: 1px; background: var(--mu-peach); width: 2.25rem; }
+.mu-spread { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); gap: var(--mu-gutter); align-items: center; }
+.mu-photo > button { display: block; width: 100%; border: 0; padding: 0; background: transparent; cursor: zoom-in; }
+.mu-photo img { width: 100%; border-radius: 4px; }
+.mu-photo figcaption { font-size: .87rem; padding-top: .85rem; }
+.mu-turns { display: none; }
+.mu-views img { background: #faf7f2; }
+.mu-spec { display: grid; grid-template-columns: repeat(3, 1fr); margin: 2rem 0 .85rem; padding: 1.1rem 0; border-block: 1px solid var(--mu-rule); }
+.mu-spec div + div { border-left: 1px solid var(--mu-rule); padding-left: 18%; }
+.mu-spec dt, .mu-note, .mu-hint { font-size: .82rem; color: #586875; }
+.mu-spec dd { font: 400 clamp(1.8rem, 3vw, 2.75rem)/1.2 var(--mu-serif); font-variant-numeric: lining-nums; }
+.mu-spec small { font: 500 .86rem var(--body); }
+.mu-details { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.65rem, 1.3vw, 1.3rem); margin-top: var(--mu-gutter); }
+.mu-slice { background: url('assets/muyun/details.webp') 0 0/203% auto no-repeat; aspect-ratio: 1.79; border-radius: 3px; }
+.mu-details figure:nth-child(even) .mu-slice { background-position-x: 100%; }
+.mu-details figure:nth-child(n+3) .mu-slice { background-position-y: 100%; }
+.mu-details figcaption { font-size: 1rem; font-weight: 600; color: var(--mu-ink); margin-top: .25rem; }
+.mu-details figcaption span { display: block; font-weight: 400; font-size: .88rem; margin-top: .22rem; color: #57636c; line-height: 1.6; }
+.mu-collection { background: #f9f6f0; }
+.mu-closet { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--mu-gutter); }
+.mu-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem 1rem; }
+.mu-choices button { border: 0; border-bottom: 2px solid transparent; color: #465366; padding: 0 0 .7rem; background: transparent; font-size: clamp(.85rem, 1.2vw, 1rem); }
+.mu-choices button:hover { border-color: #c4cfd7; }
+.mu-choices button[aria-pressed="true"] { color: var(--mu-ink); border-color: var(--mu-ink); font-weight: 700; }
+.mu-choices span {
+  display: block; width: 100%; margin-bottom: .65rem; aspect-ratio: 1;
+  background: url('assets/muyun/collection.webp') 11.3% 3.7%/370% auto no-repeat;
+  mix-blend-mode: multiply;
+}
+.mu-choices button:nth-child(3n+2) span { background-position-x: 50%; }
+.mu-choices button:nth-child(3n) span { background-position-x: 88.5%; }
+.mu-choices button:nth-child(n+4) span { background-position-y: 94.3%; }
+.mu-hint { text-align: center; margin-top: 1.35rem; }
+.mu-look { display: grid; grid-template-rows: auto 1fr; gap: 1.5rem; padding-left: var(--mu-gutter); border-left: 1px solid #dcd7ce; }
+.mu-look-art { width: 100%; aspect-ratio: 1.8333; background: url('assets/muyun/wardrobe.webp') no-repeat; background-size: 330.22% auto; mix-blend-mode: multiply; }
+.mu-look[data-look="blue"] .mu-look-art { background-size: 119% auto; background-position: -134% 50%; clip-path: inset(0 28%); }
+.mu-look[data-look="pink"] .mu-look-art { background-position: 55% 9.4%; }
+.mu-look[data-look="honey"] .mu-look-art { background-position: 99% 9.4%; }
+.mu-look[data-look="green"] .mu-look-art { background-position: 55% 50.6%; }
+.mu-look[data-look="lilac"] .mu-look-art { background-position: 99% 50.6%; }
+.mu-look[data-look="butter"] .mu-look-art { background-position: 55% 91.76%; }
+.mu-look-description { min-height: 9rem; padding-inline: 3%; }
+.mu-look h3, .mu-pack h3 { font-size: clamp(1.45rem, 2.4vw, 2rem); margin-bottom: .8rem; }
+.mu-pack h3 { margin-top: 1.8rem; }
+.mu-pack div > p { max-width: 32em; }
+#daily { border-top: 1px solid var(--mu-rule); }
+.mu-faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 1.4rem; }
+.mu-faces figcaption { padding-top: .1rem; text-align: center; font-size: .82rem; }
+.mu-finale { margin-top: var(--mu-gutter); }
+.mu-finale figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; }
+.lightbox button { white-space: nowrap; }
+.lightbox img { max-height: calc(100dvh - 155px); }
+@media (prefers-reduced-motion: no-preference) {
+  .mu-choices span, .mu-faces img { transition: transform .22s ease; }
+  .mu-choices button:hover span, .mu-faces button:hover img { transform: translateY(-4px); }
+  .mu-contents a { transition: color .2s; }
+}
+@media (max-width: 1000px) {
+  .mu-kv { width: 57%; right: -3.2%; }
+  .mu-intro { grid-template-columns: 1fr 1.05fr; }
+  .mu-spread { grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); }
+  .mu-spec { margin-top: 1.3rem; }
+  .mu-choices { gap: 1.25rem .6rem; }
+  .mu-faces { gap: .6rem; }
+}
+@media (max-width: 760px) {
+  .mu-front { width: 100%; min-height: 0; display: block; text-align: center; }
+  .mu-title { padding: 2.6rem 0 0; }
+  .mu-title h1 { margin: .34em auto .05em; font-size: clamp(3.1rem, 13.5vw, 4.6rem); }
+  .mu-label, .mu-edition, .mu-credit { justify-content: center; font-size: .76rem; }
+  .mu-edition { gap: .72rem; font-size: .9rem; }
+  .mu-edition span { font-size: 1.7rem; }
+  .mu-cover { background: linear-gradient(#eff5f9 5%, #e3eef7 38%, #fbf3e6); }
+  .mu-story { margin: 1.1rem 0; font-size: clamp(.89rem, 3.85vw, 1rem); line-height: 1.8; }
+  .mu-credit { font-size: .72rem; }
+  .mu-kv { position: relative; right: 0; margin: -1.9rem auto 0; width: 100%; height: 110vw; object-position: center 91%; mask-image: linear-gradient(transparent, #000 23%); }
+  .mu-contents a { flex-direction: column; gap: .3rem; font-size: .86rem; min-height: 4.9rem; }
+  .mu-contents span { font-size: 1.1rem; }
+  .mu-intro, .mu-spread, .mu-closet { grid-template-columns: 100%; }
+  .mu-intro { gap: 1rem; }
+  .mu-kicker { margin-bottom: .6rem; }
+  .mu-views figcaption { padding-top: .55rem; }
+  .mu-views > button { position: relative; }
+  .mu-views > button > img { position: absolute; opacity: 0; inset: 0; height: 100%; }
+  .mu-turns { display: grid; grid-template-columns: repeat(2, 1fr); gap: .8rem .4rem; }
+  .mu-turns span { font-size: .8rem; color: #505e6b; display: flex; flex-direction: column; justify-content: flex-end; }
+  .mu-turns .lower-row::before { aspect-ratio: 282/234; }
+  .mu-turns span::before {
+    display: block; content: ''; margin-bottom: .25rem; aspect-ratio: 282/271;
+    background: url('assets/muyun/views.webp') var(--x) var(--y) / 363.12% auto no-repeat;
+  }
+  .mu-spec { margin-top: 1rem; }
+  .mu-details { grid-template-columns: repeat(2, 1fr); row-gap: 1.4rem; }
+  .mu-details figcaption { font-size: .94rem; padding-top: .4rem; }
+  .mu-details figcaption span { font-size: .82rem; }
+  .mu-choices button { font-size: .82rem; padding-bottom: .4rem; }
+  .mu-choices span { margin-bottom: .3rem; }
+  .mu-hint { margin-top: .8rem; }
+  .mu-look { border-left: none; border-top: 1px solid #dcd7ce; padding: 1rem 0 0; gap: .8rem; }
+  .mu-look-art { max-width: 26rem; margin: auto; }
+  .mu-look-description { min-height: 8.5rem; padding: 0; }
+  .mu-pack h3 { margin-top: 1.25rem; }
+  .mu-faces { gap: .95rem 1.2rem; }
+  .mu-finale figcaption { font-size: .78rem; }
+  .chapter { display: none; }
+}

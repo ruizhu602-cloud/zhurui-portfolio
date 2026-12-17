@@ -23,6 +23,7 @@
       ['patterns', ['patterns.html', '返回王也纹样重绘']],
       ['wangye', ['cases/wangye.html', '返回王也案例']],
       ['solo', ['cases/solo.html', '返回 SOLO 案例']],
+      ['muyun', ['cases/muyun.html', '返回牧云小羊案例']],
       ['pilot', ['cases/pilot.html', '返回云端飞行员案例']],
       ['forreal', ['cases/forreal.html', '返回敷尔佳案例']],
       ['great-cold', ['cases/great-cold.html', '返回大寒案例']],
