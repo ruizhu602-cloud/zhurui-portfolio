@@ -24,7 +24,6 @@
       ['wangye', ['cases/wangye.html', '返回王也案例']],
       ['solo', ['cases/solo.html', '返回 SOLO 案例']],
       ['muyun', ['cases/muyun.html', '返回牧云小羊案例']],
-      ['pilot', ['cases/pilot.html', '返回云端飞行员案例']],
       ['forreal', ['cases/forreal.html', '返回敷尔佳案例']],
       ['great-cold', ['cases/great-cold.html', '返回大寒案例']],
       ['call-your-name', ['cases/call-your-name.html', '返回 CALL YOUR NAME 案例']],
@@ -76,43 +75,6 @@
       }
     }, { threshold: .15 });
     evidence.forEach(section => arrivals.observe(section));
-  }
-
-  const pilotVideos = [...document.querySelectorAll('.pilot-frame video')];
-  pilotVideos.forEach(video => {
-    const button = video.closest('figure').querySelector('.pilot-play');
-    const title = video.getAttribute('aria-label');
-
-    function updatePlaybackLabel() {
-      const action = video.ended ? '重播' : video.paused ? '播放' : '暂停';
-      button.textContent = action;
-      button.setAttribute('aria-label', action + title);
-    }
-
-    button.addEventListener('click', () => {
-      if (video.paused) video.play().catch(() => {});
-      else video.pause();
-    });
-    video.addEventListener('play', () => {
-      pilotVideos.filter(other => other !== video && !other.paused).forEach(other => other.pause());
-      updatePlaybackLabel();
-    });
-    video.addEventListener('pause', updatePlaybackLabel);
-    video.addEventListener('ended', updatePlaybackLabel);
-    video.controls = false;
-    button.hidden = false;
-    updatePlaybackLabel();
-  });
-
-  const preview = document.querySelector('video[data-play-preview]');
-  if (preview && 'IntersectionObserver' in window && !navigator.connection?.saveData &&
-      window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const previewObserver = new IntersectionObserver(([entry], observer) => {
-      if (entry.intersectionRatio < .65) return;
-      observer.disconnect();
-      if (preview.paused && preview.currentTime === 0) preview.play().catch(() => {});
-    }, { threshold: .65 });
-    previewObserver.observe(preview);
   }
 
   const filters = [...document.querySelectorAll('[data-filter]')];

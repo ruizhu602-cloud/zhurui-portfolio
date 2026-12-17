@@ -40,7 +40,7 @@
     ['.hero-visual', -0.06, 22],
     ['.feature-cover', -0.05], ['.solo-cover-art', 0.05],
     ['.great-cold-media img:nth-child(1)', -0.07], ['.great-cold-media img:nth-child(2)', 0.03], ['.great-cold-media img:nth-child(3)', -0.1],
-    ['.pilot-media', 0.04], ['.case-cover', -0.04],
+    ['.case-cover', -0.04],
       ];
   const targets = [];
   plx.forEach(([sel, k, max]) => $$(sel).forEach(el => { el.classList.add('mp'); targets.push({ el, k, max: max || 50 }); }));

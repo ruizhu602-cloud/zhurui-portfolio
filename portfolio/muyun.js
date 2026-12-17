@@ -22,7 +22,7 @@
   const buttons = [...closet.querySelectorAll('button[data-look]')];
   const preview = closet.querySelector('.mu-look');
   const details = {
-    blue: '雾蓝睡袍配暖杏眼罩。两只长耳顺着帽檐垂下，保留飞行员最熟悉的蓝橙配色。',
+    blue: '雾蓝睡袍配暖杏眼罩。两只长耳顺着帽檐垂下，耳朵里露出一点浅粉色。',
     pink: preview.querySelector('p').textContent,
     honey: '小熊款把垂耳换成两只圆耳朵。焦糖色短绒和浅蜜黄色眼罩，让耳朵的变化更显眼。',
     green: '把脚下的云枕缩小，变成一只白色云朵眼罩。细细的浅棕滚边把它和绿色睡袍分开。',

@@ -87,7 +87,6 @@ figcaption { color: var(--secondary); font-size: .875rem; line-height: 1.45; pad
 .section-head > p { max-width: 42em; margin-top: .8rem; font-size: 1.06rem; }
 .feature-figure { aspect-ratio: 1.9; background: var(--panel); display: grid; grid-template-rows: minmax(0, 1fr); overflow: hidden; }
 .feature-figure img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; }
-.feature-figure.pilot img { padding: .65rem; }
 .feature-figure.pack-artwork { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; padding: .65rem; }
 .site-footer { background: var(--text); color: var(--paper); }
 .site-footer .wordmark { color: var(--paper); }
@@ -186,13 +185,6 @@ figcaption { color: var(--secondary); font-size: .875rem; line-height: 1.45; pad
 .sample-views { margin-inline: auto; max-width: 960px; }
 .sample-views img { background: var(--panel); }
 .sample-checks, .sample-actions { margin-top: clamp(1.5rem, 3.5vw, 2.5rem); }
-.pilot-case { padding-block: clamp(1.7rem, 4.7vw, 4rem) clamp(2.5rem, 6vw, 5rem); }
-.pilot-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.7rem, 1.6vw, 1.25rem); }
-.pilot-frame { display: grid; min-width: 0; aspect-ratio: 1; padding: clamp(.3rem, .85vw, .65rem); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.pilot-frame video { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; border-radius: 8px; object-fit: contain; background: #e0e0e0; }
-.pilot-gallery figcaption { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding-top: .2rem; color: var(--text); font-weight: 600; }
-.pilot-play { min-inline-size: 44px; min-height: 44px; padding: .25rem .55rem; border: 0; border-radius: 8px; background: transparent; color: var(--blue-hover); font-weight: 600; }
-.pilot-play:hover, .pilot-play:active { background: #e8f1fb; }
 .inline-link, .source-note { margin-top: .85rem; }
 .source-note { font-size: .875rem; }
 .next-case { background: var(--panel); }
@@ -267,7 +259,6 @@ figcaption { color: var(--secondary); font-size: .875rem; line-height: 1.45; pad
 html.modal-open { overflow: hidden; }
 
 @media (max-width: 860px) {
-  .pilot-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   :root { --frame: calc(100% - 48px); }
   .home-hero { gap: 1.5rem; }
   .work-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
