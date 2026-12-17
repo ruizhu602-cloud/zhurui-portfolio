@@ -1,0 +1,208 @@
+/* ==========================================================================
+   byrui.cn · #39 尺规蓝点（舒展版）×「网格尺规」开场动画 · 正式版（舒缓 2.4s）
+   ========================================================================== */
+
+:root {
+  --byrui-ease-draw: cubic-bezier(0.22, 1, 0.36, 1);
+  --byrui-ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --byrui-intro-spd: 1.35; /* 舒缓档 (~2.4s) */
+}
+
+/* 顶栏 Logo 容器 */
+.byrui-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex-shrink: 0;
+  transition: opacity 0.14s ease;
+}
+.byrui-brand-lockup :is(svg, img) {
+  height: 30px;
+  width: 74.4px;
+  display: block;
+}
+.byrui-header-leading {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, 2vw, 1.15rem);
+}
+@media (max-width: 650px) {
+  .byrui-brand-lockup :is(svg, img) {
+    height: 24px;
+    width: 59.52px;
+  }
+}
+@media (max-width: 440px) {
+  html:has(.byrui-case-header .site-nav) {
+    scroll-padding-top: 6.35rem;
+  }
+  .byrui-case-header .header-inner {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .byrui-case-header .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: .45rem;
+  }
+}
+@media (max-width: 380px) {
+  html:has(.home-brand .byrui-brand-lockup) {
+    scroll-padding-top: 7.5rem;
+  }
+  .site-header:has(.home-brand .byrui-brand-lockup) .header-inner {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-bottom: 4px;
+  }
+  .site-header:has(.home-brand .byrui-brand-lockup) .site-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .site-header:has(.home-brand .byrui-brand-lockup) .site-nav a {
+    min-height: 44px;
+  }
+}
+
+/* 仅在 JS 判定需要播放开场时（html.byrui-intro-active）隐藏顶栏真 Logo 与正文，防首帧闪烁 */
+html.byrui-intro-active .byrui-brand-lockup {
+  opacity: 0;
+}
+html.byrui-intro-active main {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.68s var(--byrui-ease-glide),
+    transform 0.76s var(--byrui-ease-glide);
+}
+
+/* 纯白遮罩层（无黑幕、无玻璃模糊） */
+#byrui-intro-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: #ffffff;
+  pointer-events: none;
+  opacity: 1;
+}
+#byrui-intro-veil.fade-out {
+  opacity: 0;
+}
+#byrui-intro-veil.gone {
+  display: none;
+}
+
+/* 中央矢量演员层 */
+#byrui-intro-actor {
+  position: fixed;
+  z-index: 910;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  pointer-events: none;
+  will-change: transform, opacity;
+  display: flex;
+  align-items: center;
+}
+#byrui-intro-actor.gone {
+  display: none;
+}
+#byrui-intro-actor svg {
+  overflow: visible;
+}
+
+/* 1. 瑞士基准网格线 */
+#byrui-intro-actor .c39-grid-v {
+  transform-origin: 14px 88px;
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform calc(0.42s * var(--byrui-intro-spd)) var(--byrui-ease-draw),
+    opacity calc(0.24s * var(--byrui-intro-spd)) ease;
+}
+#byrui-intro-actor .c39-grid-h {
+  transform-origin: 14px 88px;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform calc(0.44s * var(--byrui-intro-spd)) var(--byrui-ease-draw) calc(0.04s * var(--byrui-intro-spd)),
+    opacity calc(0.24s * var(--byrui-intro-spd)) ease calc(0.04s * var(--byrui-intro-spd));
+}
+#byrui-intro-actor .c39-grid-v2 {
+  transform-origin: 118px 88px;
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform calc(0.38s * var(--byrui-intro-spd)) var(--byrui-ease-draw) calc(0.16s * var(--byrui-intro-spd)),
+    opacity calc(0.24s * var(--byrui-intro-spd)) ease calc(0.16s * var(--byrui-intro-spd));
+}
+#byrui-intro-actor.drawn .c39-grid-v  { transform: scaleY(1); opacity: 0.34; }
+#byrui-intro-actor.drawn .c39-grid-h  { transform: scaleX(1); opacity: 0.34; }
+#byrui-intro-actor.drawn .c39-grid-v2 { transform: scaleY(1); opacity: 0.22; }
+#byrui-intro-actor.clean-guides .c39-grid-v,
+#byrui-intro-actor.clean-guides .c39-grid-h,
+#byrui-intro-actor.clean-guides .c39-grid-v2 {
+  opacity: 0 !important;
+  transition: opacity calc(0.28s * var(--byrui-intro-spd)) ease;
+}
+
+/* 2. 尺规落笔 + 无过冲蓝点定锚 + RUI 基线落位 */
+#byrui-intro-actor .c39-vbar {
+  transform-origin: 22px 88px;
+  transform: scaleY(0);
+  opacity: 0;
+  transition:
+    transform calc(0.46s * var(--byrui-intro-spd)) var(--byrui-ease-draw) calc(0.12s * var(--byrui-intro-spd)),
+    opacity calc(0.28s * var(--byrui-intro-spd)) ease calc(0.12s * var(--byrui-intro-spd));
+}
+#byrui-intro-actor .c39-hbar {
+  transform-origin: 38px 80px;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform calc(0.44s * var(--byrui-intro-spd)) var(--byrui-ease-draw) calc(0.20s * var(--byrui-intro-spd)),
+    opacity calc(0.28s * var(--byrui-intro-spd)) ease calc(0.20s * var(--byrui-intro-spd));
+}
+#byrui-intro-actor .c39-arc {
+  transform-origin: 38px 66px;
+  transform: rotate(-30deg) scale(0.90);
+  opacity: 0;
+  transition:
+    transform calc(0.56s * var(--byrui-intro-spd)) var(--byrui-ease-draw) calc(0.26s * var(--byrui-intro-spd)),
+    opacity calc(0.32s * var(--byrui-intro-spd)) ease calc(0.26s * var(--byrui-intro-spd));
+}
+#byrui-intro-actor .c39-dot {
+  transform-origin: 48px 54px;
+  transform: scale(0.55);
+  opacity: 0;
+  transition:
+    transform calc(0.46s * var(--byrui-intro-spd)) var(--byrui-ease-draw) calc(0.38s * var(--byrui-intro-spd)),
+    opacity calc(0.30s * var(--byrui-intro-spd)) ease calc(0.38s * var(--byrui-intro-spd));
+}
+#byrui-intro-actor .c39-word {
+  transform: translateY(7px);
+  opacity: 0;
+  transition:
+    transform calc(0.50s * var(--byrui-intro-spd)) var(--byrui-ease-draw) calc(0.46s * var(--byrui-intro-spd)),
+    opacity calc(0.38s * var(--byrui-intro-spd)) ease calc(0.46s * var(--byrui-intro-spd));
+}
+
+#byrui-intro-actor.drawn .c39-vbar { transform: scaleY(1); opacity: 1; }
+#byrui-intro-actor.drawn .c39-hbar { transform: scaleX(1); opacity: 1; }
+#byrui-intro-actor.drawn .c39-arc  { transform: rotate(0deg) scale(1); opacity: 1; }
+#byrui-intro-actor.drawn .c39-dot  { transform: scale(1); opacity: 1; }
+#byrui-intro-actor.drawn .c39-word { transform: translateY(0); opacity: 1; }
+
+/* 3. 无障碍降级：系统开启「减少动态效果」时直接显示静态首页 */
+@media (prefers-reduced-motion: reduce) {
+  #byrui-intro-veil,
+  #byrui-intro-actor {
+    display: none !important;
+  }
+  html.byrui-intro-active .byrui-brand-lockup,
+  html.byrui-intro-active main {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

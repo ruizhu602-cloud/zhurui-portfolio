@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" shape-rendering="geometricPrecision">
+  <style>
+    .ink { fill: #1D1D1F; }
+    .dot { fill: #0066CC; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #FFFFFF; }
+      .dot { fill: #4DA3FF; }
+    }
+  </style>
+  <rect class="ink" x="14" y="12" width="16" height="76" rx="8"/>
+  <path class="ink" d="M 38 14 C 66 16 86 38 88 66 H 71 C 69 47 56 33 38 31 Z"/>
+  <rect class="ink" x="38" y="72" width="50" height="16" rx="8"/>
+  <circle class="dot" cx="48" cy="54" r="9.5"/>
+</svg>
